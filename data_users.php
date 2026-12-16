@@ -1,52 +1,77 @@
+
 <?php
- // Memanggil file koneksi agar jembatannya bisa dipakai di halaman ini include 'koneksi.php';
+// Menghubungkan ke database
+include 'koneksi.php';
+
+// Mengambil data dari tabel users
+$query = "SELECT * FROM users";
+
+// Menjalankan query
+$hasil = mysqli_query($koneksi, $query);
+
+// Memeriksa apakah query berhasil
+if (!$hasil) {
+    die("Query gagal: " . mysqli_error($koneksi));
+}
 ?>
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
- <title>Data Pengguna Sistem</title>
- <style>
- /* Bebas hias tabelmu menggunakan ilmu CSS dari Minggu ke-4 */
- table { width: 50%; border-collapse: collapse; margin-top: 20px; } th, td { border: 1px solid black; padding: 10px; text-align: center; }
- th { background-color: #1a237e; color: white; }
- </style>
+    <meta charset="UTF-8">
+    <title>Data Users</title>
 </head>
-<body>
- <h2>Daftar Pengguna Sistem RPL</h2>
-  <table>
- <tr>
- <th>ID</th>
- <th>Username</th>
- <th>Role</th>
- </tr>
- <tr>
-    <td>12345</td>
-    <td>budi</td>
-    <td>admin</td>
- </tr>
- <?php
- // 1. Tulis perintah SQL untuk mengambil semua data dari tabel 'users'
- $query = "SELECT * FROM users";
 
- // 2. Jalankan perintahnya lewat jembatan koneksi
- $hasil = mysqli_query ($koneksi, $query);
- // 3. Bongkar datanya satu per satu menggunakan WHILE loop
- while ($baris = mysqli_fetch_assoc($hasil)) {
- ?>
+<body style="font-family: Arial; margin: 40px;">
 
- <!-- BAGIAN INI AKAN DIULANG-ULANG OLEH WHILE! -->
- <tr>
- <!-- Perhatikan bahwa nama di dalam ['...'] HARUS SAMA PERSIS dengan nama kolom di database! -->
- <td> <?php echo $baris['id_user']; ?> </td>
- <td> <?php echo $baris['username']; ?> </td>
- <td> <?php echo $baris['role']; ?> </td>
- </tr>
+    <h2>Daftar Data Users</h2>
 
- <?php
- } // Menutup kurung kurawal while
- ?>
- </table>
-Uji Coba Hasil Akhir: B
- <!-- Misi 3 akan kita tulis di bawah ini! -->
+    <a href="tambah_user.php">
+        <button type="button">+ Tambah User</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Aksi</th>
+        </tr>
+
+        <?php while ($baris = mysqli_fetch_assoc($hasil)) { ?>
+
+        <tr>
+            <td>
+                <?php echo htmlspecialchars($baris['id_user']); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($baris['username']); ?>
+            </td>
+
+            <td>
+                <?php echo htmlspecialchars($baris['role']); ?>
+            </td>
+
+            <td>
+                <a href="hapus.php?id=<?php echo (int)$baris['id_user']; ?>"
+                   onclick="return confirm('Yakin ingin menghapus data ini?')">
+                    Hapus
+                </a>
+            </td>
+        </tr>
+
+        <?php } ?>
+
+    </table>
+
 </body>
 </html>
+
+<?php
+mysqli_free_result($hasil);
+mysqli_close($koneksi);
+?>

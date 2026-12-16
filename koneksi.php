@@ -1,12 +1,25 @@
+
 <?php
+// Konfigurasi database
 $host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "db_perpus_smkm3";
+$username = "root";
+$password = "";
+$database = "db_hanifjp";
 
-$koneksi = mysqli_connect($host, $user, $pass, $db);
+// Membuat koneksi ke MySQL
+$koneksi = mysqli_connect(
+    $host,
+    $username,
+    $password,
+    $database
+);
 
+// Memeriksa koneksi
 if (!$koneksi) {
     die("Koneksi database gagal: " . mysqli_connect_error());
 }
+
+// Mengatur karakter database
+mysqli_set_charset($koneksi, "utf8mb4");
+
 ?>
